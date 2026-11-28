@@ -5,6 +5,6 @@ type Rule struct {
 	delta  int
 }
 
-func ParseRule(ruleDesc string) *Rule {
+// func ParseRule(ruleDesc string) *Rule {
 
-}
+// }

@@ -17,7 +17,11 @@ func manualTest() {
 	fmt.Printf("[%s] [%d]\n", value, iters)
 
 	seq := NewMonsterSequence(value)
-	seq.FastFwd(iters)
+	for idx := 0; idx < iters; idx++ {
+		fmt.Println(seq.Value)
+		seq.Next()
+	}
+	// seq.FastFwd(iters)
 
 	seq.Print()
 }
