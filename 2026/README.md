@@ -1,0 +1,43 @@
+# Advent Of Code 2026
+https://adventofcode.com/2026
+
+Theme: ?????????
+
+Icons: [⭐️🚫]
+
+## Go
+* [ ] 🚫🚫 [Day 01: ...](./aoc26/day01)
+* [ ] 🚫🚫 [Day 02: ...](./aoc26/day02)
+* [ ] 🚫🚫 [Day 03: ...](./aoc26/day03)
+* [ ] 🚫🚫 [Day 04: ...](./aoc26/day04)
+* [ ] 🚫🚫 [Day 05: ...](./aoc26/day05)
+* [ ] 🚫🚫 [Day 06: ...](./aoc26/day06)
+* [ ] 🚫🚫 [Day 07: ...](./aoc26/day07)
+* [ ] 🚫🚫 [Day 08: ...](./aoc26/day08)
+* [ ] 🚫🚫 [Day 09: ...](./aoc26/day09)
+* [ ] 🚫🚫 [Day 10: ...](./aoc26/day10)
+* [ ] 🚫🚫 [Day 11: ...](./aoc26/day11)
+* [ ] 🚫🚫 [Day 12: ...](./aoc26/day12)
+
+
+### Development
+Code lives in the `aoc26` go module.
+
+1. ...write code and/or unit tests for example input...
+    - If adding a new Day's Puzzle...
+        + `cp -a dayTmpl aoc26/day0N`
+        + Search & replace all `0X` with `0N`
+        + Write puzzle solution code
+        + Update unit test cases
+        + add a case to the `switch` statement in `main.go`.
+2. Run Examples: `mage test <day> <part>`
+    - if `<part>` is `0` then run test for both parts
+3. Run Solution:
+    * `mage run <day> <part>`
+    * -OR-
+    * `go build .`
+    * `./aoc26 <day> <part> <input-file>`
+        - `day`: Int representing which Day's Puzzle.
+        - `part`: Int representing which Puzzle Part.
+        - `input-file`: Full or relative directory to an input file
+4. ...repeat...
