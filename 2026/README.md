@@ -1,12 +1,12 @@
 # Advent Of Code 2026
 https://adventofcode.com/2026
 
-Theme: ?????????
+Theme: Get the supplies the Elves need by December 12th
 
 Icons: [⭐️🚫]
 
 ## Go
-* [ ] 🚫🚫 [Day 01: ...](./aoc26/day01)
+* [ ] ⭐️🚫 [Day 01: Dusty Shed](./aoc26/day01)
 * [ ] 🚫🚫 [Day 02: ...](./aoc26/day02)
 * [ ] 🚫🚫 [Day 03: ...](./aoc26/day03)
 * [ ] 🚫🚫 [Day 04: ...](./aoc26/day04)

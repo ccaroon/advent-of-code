@@ -16,7 +16,7 @@ var _ = Describe("Day01", func() {
 		err := day.SolvePart1()
 
 		Expect(err).To(BeNil())
-		Expect(day.Answer).To(Equal(3))
+		Expect(day.Answer).To(Equal(186276))
 	})
 
 	It("Part2", func() {
@@ -25,6 +25,6 @@ var _ = Describe("Day01", func() {
 		err := day.SolvePart2()
 
 		Expect(err).To(BeNil())
-		Expect(day.Answer).To(Equal(5))
+		Expect(day.Answer).To(Equal(193050))
 	})
 })

@@ -10,6 +10,10 @@ import (
 	"aoc26/utils"
 )
 
+const (
+	YEAR = 2026
+)
+
 func main() {
 	if len(os.Args) < 4 {
 		fmt.Printf("Usage: %s <day-num> <part-num> <input-file>\n", os.Args[0])
@@ -88,7 +92,7 @@ func main() {
 			fmt.Printf("Error: %s\n", err)
 		} else {
 			fmt.Println("+------------------------------------------------+")
-			fmt.Println("|         *** Advent of Code - 2026 ***          |")
+			fmt.Printf("|         *** Advent of Code - %d ***          |", YEAR)
 			fmt.Printf("|                    Day #%02d                     |\n", dayNum)
 			fmt.Println("+------------------------------------------------+")
 

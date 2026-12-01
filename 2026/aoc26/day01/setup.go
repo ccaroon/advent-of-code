@@ -5,7 +5,7 @@ import "aoc26/puzzle"
 type Day01 puzzle.Puzzle[int]
 
 const (
-	title  = "..."
+	title  = "Dusty Shed"
 	dayNum = 1
 )
 
