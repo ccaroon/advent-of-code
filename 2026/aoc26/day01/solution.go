@@ -1,9 +1,5 @@
 package day01
 
-import (
-	"fmt"
-)
-
 func (day *Day01) SolvePart1() error {
 	idList := NewIdList(day.Input)
 
@@ -14,5 +10,10 @@ func (day *Day01) SolvePart1() error {
 }
 
 func (day *Day01) SolvePart2() error {
-	return fmt.Errorf("Not yet implemented!")
+	idList := NewIdList(day.Input)
+
+	lcIds := idList.FindLeastCommon(3)
+	day.Answer = lcIds[0] * lcIds[1] * lcIds[2]
+
+	return nil
 }

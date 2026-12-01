@@ -92,7 +92,7 @@ func main() {
 			fmt.Printf("Error: %s\n", err)
 		} else {
 			fmt.Println("+------------------------------------------------+")
-			fmt.Printf("|         *** Advent of Code - %d ***          |", YEAR)
+			fmt.Printf("|         *** Advent of Code - %d ***          |\n", YEAR)
 			fmt.Printf("|                    Day #%02d                     |\n", dayNum)
 			fmt.Println("+------------------------------------------------+")
 
