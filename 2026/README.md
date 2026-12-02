@@ -6,8 +6,8 @@ Theme: Get the supplies the Elves need by December 12th
 Icons: [⭐️🚫]
 
 ## Go
-* [ ] ⭐️🚫 [Day 01: Dusty Shed](./aoc26/day01)
-* [ ] 🚫🚫 [Day 02: ...](./aoc26/day02)
+* [x] ⭐️⭐️ [Day 01: Dusty Shed](./aoc26/day01)
+* [ ] ⭐️🚫 [Day 02: Fulminating Farmland](./aoc26/day02)
 * [ ] 🚫🚫 [Day 03: ...](./aoc26/day03)
 * [ ] 🚫🚫 [Day 04: ...](./aoc26/day04)
 * [ ] 🚫🚫 [Day 05: ...](./aoc26/day05)
