@@ -8,7 +8,7 @@ Icons: [⭐️🚫]
 ## Go
 * [x] ⭐️⭐️ [Day 01: Dusty Shed](./aoc26/day01)
 * [x] ⭐️⭐️ [Day 02: Fulminating Farmland](./aoc26/day02)
-* [ ] 🚫🚫 [Day 03: ...](./aoc26/day03)
+* [ ] 🚫🚫 [Day 03: Foggy Forest](./aoc26/day03)
 * [ ] 🚫🚫 [Day 04: ...](./aoc26/day04)
 * [ ] 🚫🚫 [Day 05: ...](./aoc26/day05)
 * [ ] 🚫🚫 [Day 06: ...](./aoc26/day06)

@@ -6,7 +6,7 @@ type Day02 puzzle.Puzzle[int]
 
 const (
 	title  = "Fulminating Farmland"
-	dayNum = 02
+	dayNum = 2
 )
 
 func New(part int, input []string) *Day02 {
