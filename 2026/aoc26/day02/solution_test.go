@@ -23,6 +23,7 @@ var _ = Describe("Day02", func() {
 		Entry(nil, "data/part1/example2.data", 30),
 		Entry(nil, "data/part1/example3.data", 35),
 		Entry(nil, "data/part1/example4.data", 16),
+		Entry(nil, "data/part1/example5.data", 16),
 	)
 
 	DescribeTable("Part2", func(inputFile string, expectedValue int) {
@@ -34,8 +35,9 @@ var _ = Describe("Day02", func() {
 		Expect(day.Answer).To(Equal(expectedValue))
 	},
 
-		Entry(nil, "data/part2/example1.data", 34),
-		Entry(nil, "data/part2/example2.data", 14),
-		Entry(nil, "data/part2/example3.data", 48),
+		Entry(nil, "data/part2/example1.data", 32),
+		Entry(nil, "data/part2/example2.data", 33),
+		Entry(nil, "data/part2/example3.data", 55),
+		Entry(nil, "data/part2/example4.data", 103),
 	)
 })
