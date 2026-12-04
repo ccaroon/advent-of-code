@@ -3,6 +3,7 @@ package utils
 import (
 	"bufio"
 	"os"
+	"strings"
 )
 
 func ReadInputFile(filename string) []string {
@@ -17,7 +18,7 @@ func ReadInputFile(filename string) []string {
 	file := bufio.NewScanner(fptr)
 	for file.Scan() {
 		line := file.Text()
-		if line != "" && line[0] != '#' {
+		if line != "" && !strings.HasPrefix(line, "//") {
 			data = append(data, file.Text())
 		}
 	}
