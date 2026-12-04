@@ -3,6 +3,8 @@ package day03
 import (
 	"fmt"
 	"strings"
+
+	"github.com/ernestosuarez/itertools"
 )
 
 type Position struct {
@@ -44,76 +46,72 @@ func (forest *Forest) PrintAreaMap() {
 	}
 }
 
-func (forest *Forest) FindTreePair(lineOfTrees string) {
+func (forest *Forest) FindTreePair(rowId int, rowOfTrees string) []TreePair {
+	var treePairs []TreePair
+	var treeIndexes []int
 
-}
-
-// Example
-// ----------
-// #...#
-// .....
-// ..#.#
-// .....
-// #.#.#
-// ----------
-// #.#.#
-// .....
-// #.#.#
-// .....
-// #.#.#
-// ----------
-func (forest *Forest) CountTreeSquares() int {
-	var count int
-
-	for rIdx, row := range forest.areaMap {
-		for cIdx, thing := range row {
-			// TODO: Need to find **ALL** the tree pair on each row
-			// ...not just the first
-			if thing == tree {
-				// find next tree and distance to it
-				nextTreeIdx := strings.IndexRune(row[cIdx+1:], tree)
-				if nextTreeIdx != -1 {
-					nextTreeIdx += cIdx + 1
-
-					distance := nextTreeIdx - cIdx
-					// fmt.Printf("Found Trees @ [%d]...[%d] d(%d)\n", cIdx, nextTreeIdx, distance)
-
-					// Look for tree in bottom/right at same distance
-					brRowIdx := rIdx + distance
-					brColIdx := cIdx
-					hasBR := false
-					if forest.InBounds(brRowIdx, brColIdx) {
-						hasBR = forest.areaMap[brRowIdx][brColIdx] == tree
-					}
-
-					// Look for tree in bottom/left at same distance
-					blRowIdx := rIdx
-					blColIdx := cIdx + distance
-					hasBL := false
-					if forest.InBounds(blRowIdx, blColIdx) {
-						hasBL = forest.areaMap[blRowIdx][blColIdx] == tree
-					}
-
-					if hasBR && hasBL {
-						count += 1
-					}
-				}
-			}
+	// find the index of all the trees in the row
+	currIdx := 0
+	for currIdx < len(rowOfTrees) {
+		treeIdx := strings.IndexRune(rowOfTrees[currIdx:], tree)
+		if treeIdx != -1 {
+			currIdx += treeIdx + 1
+			treeIndexes = append(treeIndexes, currIdx-1)
+		} else {
+			currIdx += 1
 		}
 	}
 
-	// find a tree '#'
-	// walk forward to find a tree in same row; count distance between
+	// fmt.Println(treeIndexes)
 
-	// walk down to find a tree in same column, same distance away
-	// Don't actually need to walk, just check row,col for a tree
+	// If there are any trees in the row, then get all the combinations
+	// of them and create one or more TreePairs to represent
+	// the two trees in the "top" of a tree square
+	if len(treeIndexes) > 0 {
+		for pair := range itertools.CombinationsInt(treeIndexes, 2) {
+			tPair := TreePair{
+				pos1: Position{row: rowId, col: pair[0]},
+				pos2: Position{row: rowId, col: pair[1]},
+			}
+			treePairs = append(treePairs, tPair)
+		}
+	}
 
-	// walk backward to find a tree in same row, same distance away
-	// Don't actually need to walk, just check row,col for a tree
+	return treePairs
+}
 
-	// if success == count += 1 square
+func (forest *Forest) CountTreeSquares() int {
+	var count int = 0
 
-	// find next tree '#', repeat
+	for rIdx, row := range forest.areaMap {
+		tPairs := forest.FindTreePair(rIdx, row)
+
+		for _, pair := range tPairs {
+			left := pair.pos1
+			right := pair.pos2
+			distance := right.col - left.col
+
+			// Look for tree in bottom/left at same distance
+			blRowIdx := left.row + distance
+			blColIdx := left.col
+			hasBL := false
+			if forest.InBounds(blRowIdx, blColIdx) {
+				hasBL = forest.areaMap[blRowIdx][blColIdx] == tree
+			}
+
+			// Look for tree in bottom/right at same distance
+			brRowIdx := right.row + distance
+			brColIdx := right.col
+			hasBR := false
+			if forest.InBounds(brRowIdx, brColIdx) {
+				hasBR = forest.areaMap[brRowIdx][brColIdx] == tree
+			}
+
+			if hasBR && hasBL {
+				count += 1
+			}
+		}
+	}
 
 	return count
 }

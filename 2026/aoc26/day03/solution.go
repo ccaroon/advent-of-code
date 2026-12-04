@@ -4,9 +4,7 @@ import "fmt"
 
 func (day *Day03) SolvePart1() error {
 	forest := NewForest(day.Input)
-
-	forest.PrintAreaMap()
-
+	// forest.PrintAreaMap()
 	day.Answer = forest.CountTreeSquares()
 
 	return nil
