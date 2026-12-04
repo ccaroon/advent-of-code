@@ -80,6 +80,18 @@ func (forest *Forest) FindTreePair(rowId int, rowOfTrees string) []TreePair {
 	return treePairs
 }
 
+//    0 1 2 3 4
+//    ---------
+// 0 |. # . . .
+// 1 |. . . . #
+// 2 |. . . . .
+// 3 |# . . . .
+// 4 |. . . # .
+
+// Trees at...
+// 0,1 | 1,4 | 3,0 | 4,3
+//
+
 func (forest *Forest) CountTreeSquares() int {
 	var count int = 0
 
