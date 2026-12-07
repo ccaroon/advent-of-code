@@ -9,6 +9,7 @@ import (
 	"aoc26/day02"
 	"aoc26/day03"
 	"aoc26/day04"
+	"aoc26/day05"
 	"aoc26/puzzle"
 	"aoc26/utils"
 )
@@ -55,10 +56,10 @@ func main() {
 			day := day04.New(partNum, input)
 			err = puzzle.Solve(day)
 			pzzle = puzzle.Puzzle[int](*day)
-		// case 5:
-		// 	day := day05.New(partNum, input)
-		// 	err = puzzle.Solve(day)
-		// 	pzzle = puzzle.Puzzle[int](*day)
+		case 5:
+			day := day05.New(partNum, input)
+			err = puzzle.Solve(day)
+			pzzle = puzzle.Puzzle[int](*day)
 		// case 6:
 		// 	day := day06.New(partNum, input)
 		// 	err = puzzle.Solve(day)
