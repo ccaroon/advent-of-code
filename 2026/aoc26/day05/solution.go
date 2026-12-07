@@ -2,6 +2,8 @@ package day05
 
 import (
 	"fmt"
+	"slices"
+	"strconv"
 	"strings"
 )
 
@@ -18,21 +20,41 @@ func parseButtons(rawBtnInput string) []string {
 }
 
 func (day *Day05) SolvePart1() error {
+	var uniqueValues []int
 	btnIds := parseButtons(day.Input[0])
 
 	microwave := NewMicrowave(btnIds)
 
-	// singleValue := microwave.StressTest(1)
-	// fmt.Println(singleValue)
+	singleValues := microwave.StressTest(1)
+	// fmt.Println(singleValues)
+	for _, val := range singleValues {
+		v, _ := strconv.Atoi(val)
+		if !slices.Contains(uniqueValues, v) {
+			uniqueValues = append(uniqueValues, v)
+		}
+	}
 
-	doubleValue := microwave.StressTest(2)
-	fmt.Println(doubleValue)
+	doubleValues := microwave.StressTest(2)
+	// fmt.Println(doubleValues)
+	for _, val := range doubleValues {
+		v, _ := strconv.Atoi(val)
+		if !slices.Contains(uniqueValues, v) {
+			uniqueValues = append(uniqueValues, v)
+		}
+	}
 
-	// tripleValue := microwave.StressTest(3)
-	// fmt.Println(tripleValue)
+	tripleValues := microwave.StressTest(3)
+	// fmt.Println(tripleValues)
+	for _, val := range tripleValues {
+		v, _ := strconv.Atoi(val)
+		if !slices.Contains(uniqueValues, v) {
+			uniqueValues = append(uniqueValues, v)
+		}
+	}
 
-	// microwave.pressButton("9")
-	// fmt.Printf("Display [%s]\n", microwave.DisplayValue)
+	for _, val := range uniqueValues {
+		day.Answer += val
+	}
 
 	return nil
 }
