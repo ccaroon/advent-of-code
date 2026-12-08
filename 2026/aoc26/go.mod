@@ -3,7 +3,6 @@ module aoc26
 go 1.27.1
 
 require (
-	github.com/ernestosuarez/itertools v0.0.0-20190516153236-40a02c159e7b
 	github.com/magefile/mage v1.17.2
 	github.com/mowshon/iterium/v2 v2.0.1
 	github.com/onsi/ginkgo/v2 v2.33.0

@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/ernestosuarez/itertools"
+	"github.com/mowshon/iterium/v2"
 )
 
 type Position struct {
@@ -68,7 +68,7 @@ func (forest *Forest) FindTreePair(rowId int, rowOfTrees string) []TreePair {
 	// of them and create one or more TreePairs to represent
 	// the two trees in the "top" of a tree square
 	if len(treeIndexes) > 0 {
-		for pair := range itertools.CombinationsInt(treeIndexes, 2) {
+		for pair := range iterium.Combinations(treeIndexes, 2) {
 			tPair := TreePair{
 				pos1: Position{row: rowId, col: pair[0]},
 				pos2: Position{row: rowId, col: pair[1]},
