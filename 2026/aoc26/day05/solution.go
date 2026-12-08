@@ -1,7 +1,6 @@
 package day05
 
 import (
-	"fmt"
 	"slices"
 	"strconv"
 	"strings"
@@ -19,46 +18,53 @@ func parseButtons(rawBtnInput string) []string {
 	return btnIds
 }
 
-func (day *Day05) SolvePart1() error {
+func runStressTest(mw *Microwave, maxButtons int) int {
+	var result int
 	var uniqueValues []int
-	btnIds := parseButtons(day.Input[0])
 
-	microwave := NewMicrowave(btnIds)
-
-	singleValues := microwave.StressTest(1)
-	// fmt.Println(singleValues)
-	for _, val := range singleValues {
-		v, _ := strconv.Atoi(val)
-		if !slices.Contains(uniqueValues, v) {
-			uniqueValues = append(uniqueValues, v)
-		}
-	}
-
-	doubleValues := microwave.StressTest(2)
-	// fmt.Println(doubleValues)
-	for _, val := range doubleValues {
-		v, _ := strconv.Atoi(val)
-		if !slices.Contains(uniqueValues, v) {
-			uniqueValues = append(uniqueValues, v)
-		}
-	}
-
-	tripleValues := microwave.StressTest(3)
-	// fmt.Println(tripleValues)
-	for _, val := range tripleValues {
-		v, _ := strconv.Atoi(val)
-		if !slices.Contains(uniqueValues, v) {
-			uniqueValues = append(uniqueValues, v)
+	for count := range maxButtons {
+		values := mw.StressTest(count + 1)
+		for _, val := range values {
+			v, _ := strconv.Atoi(val)
+			if !slices.Contains(uniqueValues, v) {
+				uniqueValues = append(uniqueValues, v)
+			}
 		}
 	}
 
 	for _, val := range uniqueValues {
-		day.Answer += val
+		result += val
 	}
+
+	return result
+}
+
+func (day *Day05) SolvePart1() error {
+	btnIds := parseButtons(day.Input[0])
+	microwave := NewMicrowave(btnIds)
+
+	day.Answer = runStressTest(microwave, 3)
 
 	return nil
 }
 
 func (day *Day05) SolvePart2() error {
-	return fmt.Errorf("Day #05 - Part 2 - Not implemented!")
+	// var uniqueValues []int
+	btnIds := parseButtons(day.Input[0])
+	microwave := NewMicrowave(btnIds)
+
+	// values := microwave.StressTest(len(btnIds))
+	// for _, val := range values {
+	// 	v, _ := strconv.Atoi(val)
+	// 	if !slices.Contains(uniqueValues, v) {
+	// 		uniqueValues = append(uniqueValues, v)
+	// 	}
+	// }
+	// for _, val := range uniqueValues {
+	// 	day.Answer += val
+	// }
+
+	day.Answer = runStressTest(microwave, len(btnIds))
+
+	return nil
 }

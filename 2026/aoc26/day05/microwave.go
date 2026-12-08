@@ -105,13 +105,19 @@ func (mw *Microwave) Clear() {
 func (mw *Microwave) PressButton(btnId string) {
 	button := mw.buttons[btnId]
 
-	mw.DisplayValue = button.Action(mw.DisplayValue)
+	// oldDV := mw.DisplayValue
+	newDV := button.Action(mw.DisplayValue)
+	if len(newDV) <= 4 {
+		mw.DisplayValue = newDV
+	}
 }
 
 func (mw *Microwave) StressTest(count int) []string {
 	var uniqueDV map[string]bool = make(map[string]bool)
 
 	allButtons := slices.Collect(maps.Keys(mw.buttons))
+	pCount := iterium.ProductCount(len(allButtons), count)
+	fmt.Printf("ProductCount(%d): %d\n", count, pCount)
 	for set := range iterium.Product(allButtons, count) {
 		// fmt.Printf("%v (%d) [%T]\n", set, len(set), set)
 		mw.Clear()
