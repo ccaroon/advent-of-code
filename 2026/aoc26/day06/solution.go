@@ -4,24 +4,14 @@ import "fmt"
 
 func (day *Day06) SolvePart1() error {
 	var lightSet LightSet = LightSet{}
-	var instructions = day.Input
 
-	for _, inst := range instructions {
-		// fmt.Printf("+ %s\n", inst)
+	// Read instructions; make connections
+	for _, inst := range day.Input {
 		lightSet.MakeConnections(inst)
 	}
 
-	fmt.Printf("Num Lights: [%d]\n", lightSet.Count())
-	fmt.Printf("CenterIdx: %d\n", lightSet.CenterIndex())
-
-	midLight := lightSet.WalkEdge(
-		lightSet.FindCorner(),
-		lightSet.CenterIndex(),
-	)
-	fmt.Println(midLight.id)
-	// lightSet.CountConnections()
-
-	day.Answer = lightSet.FindCenter()
+	cLight := lightSet.FindCenter()
+	day.Answer = cLight.id
 
 	return nil
 }

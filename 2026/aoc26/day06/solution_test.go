@@ -20,6 +20,7 @@ var _ = Describe("Day06", func() {
 	},
 
 		Entry(nil, "data/part1/example1.data", 6),
+		Entry(nil, "data/part1/example2.data", 13),
 	)
 
 	DescribeTable("Part2", func(inputFile string, expectedValue int) {

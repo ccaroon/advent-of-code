@@ -1,7 +1,6 @@
 package day06
 
 import (
-	"fmt"
 	"math"
 	"slices"
 	"strconv"
@@ -26,57 +25,70 @@ func (ls *LightSet) MakeConnections(instruction string) {
 	for _, id := range strings.Split(otherIds, ",") {
 		olId, _ := strconv.Atoi(id)
 		otherLight := ls.GetLight(olId)
-		mainLight.ConnectTo(otherLight)
+		mainLight.Connect(otherLight)
 	}
 }
 
-// Find a Corner
-// Walk the Edge,
-// ...or until half-way => (sqrt(lights)-1) / 2
-// "Turn" and walk the Interior until half-way => (sqrt(lights)-1) / 2
-// Get ID == Center?
-func (ls *LightSet) FindCenter() int {
-	var centerLightId int
+func (ls *LightSet) FindCenter() *Light {
+	var foundLights []*Light
 
-	return centerLightId
-}
-
-func (ls *LightSet) FindCorner() *Light {
-	var cornerLight *Light
-
-	for _, light := range ls.lights {
-		if light.isCorner() {
-			cornerLight = light
-			break
+	for len(ls.lights) > 1 {
+		// Collect Corners & Edges
+		for _, light := range ls.lights {
+			if light.isCorner() || light.isEdge() {
+				foundLights = append(foundLights, light)
+			}
 		}
+
+		// Disconnect all found lights and remove from set
+		for _, light := range foundLights {
+			// Disconnect each from all other lights
+			light.DisconnectAll()
+
+			// remove each from the LightSet
+			idx := slices.Index(ls.lights, light)
+			ls.lights = slices.Delete(ls.lights, idx, idx+1)
+		}
+
+		// reset to find more corners & edges
+		foundLights = make([]*Light, 0)
 	}
 
-	return cornerLight
+	return ls.lights[0]
 }
+
+// func (ls *LightSet) FindCorner() *Light {
+// 	var cornerLight *Light
+
+// 	for _, light := range ls.lights {
+// 		if light.isCorner() {
+// 			cornerLight = light
+// 			break
+// 		}
+// 	}
+
+// 	return cornerLight
+// }
 
 // Find an Corner and walk the Edge for `steps` amount of moves
 // always making sure to stay on the edge
 // Return the Light you stop on
-func (ls *LightSet) WalkEdge(startLight *Light, steps int) *Light {
-	var currLight *Light = startLight
-	var prevLight *Light
+// func (ls *LightSet) WalkEdge(startLight *Light, steps int) *Light {
+// 	var currLight *Light = startLight
+// 	var prevLight *Light
 
-	for _ = range steps {
-		for _, light := range currLight.connections {
-			if light.isEdge() && light != prevLight {
-				prevLight = currLight
-				currLight = light
-				break
-			}
-		}
-	}
+// 	for _ = range steps {
+// 		for _, light := range currLight.connections {
+// 			if light.isEdge() && light != prevLight {
+// 				prevLight = currLight
+// 				currLight = light
+// 				break
+// 			}
+// 		}
+// 	}
 
-	return currLight
-}
-
-func (ls *LightSet) WalkInterior(startLight *Light, steps int) *Light {
-	return nil
-}
+// 	return currLight
+// }
 
 func (ls *LightSet) GetLight(id int) *Light {
 	var light *Light
@@ -104,10 +116,4 @@ func (ls *LightSet) CenterIndex() int {
 
 func (ls *LightSet) Count() int {
 	return len(ls.lights)
-}
-
-func (ls *LightSet) CountConnections() {
-	for idx, light := range ls.lights {
-		fmt.Printf("%d) #%d => [%d]\n", idx, light.id, len(light.connections))
-	}
 }
