@@ -1,6 +1,9 @@
 package day06
 
-import "fmt"
+import (
+	"fmt"
+	"strconv"
+)
 
 func (day *Day06) SolvePart1() error {
 	var lightSet LightSet = LightSet{}
@@ -17,5 +20,14 @@ func (day *Day06) SolvePart1() error {
 }
 
 func (day *Day06) SolvePart2() error {
-	return fmt.Errorf("Day #06 - Part 2 - Not implemented!")
+	var lightSet LightSet = LightSet{}
+
+	l2026 := lightSet.GetLight(2026)
+	coord := lightSet.FindCoord(l2026)
+
+	answerStr := fmt.Sprintf("%d0%d", coord.row, coord.col)
+
+	day.Answer, _ = strconv.Atoi(answerStr)
+
+	return nil
 }

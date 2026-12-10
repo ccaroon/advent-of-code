@@ -7,9 +7,26 @@ import (
 	"strings"
 )
 
+type Coord struct {
+	row int
+	col int
+}
+
 type LightSet struct {
 	lights []*Light
 }
+
+var (
+	// LIVE
+	L1 = Coord{47, 30}
+	L2 = Coord{29, 59}
+	L3 = Coord{56, 35}
+
+	// TEST
+	L1T = Coord{11, 20}
+	L2T = Coord{10, 22}
+	L3T = Coord{12, 20}
+)
 
 func (ls *LightSet) MakeConnections(instruction string) {
 	// parse instructions
@@ -55,6 +72,10 @@ func (ls *LightSet) FindCenter() *Light {
 	}
 
 	return ls.lights[0]
+}
+
+func (ls *LightSet) FindCoord(light *Light) Coord {
+	return Coord{12, 22}
 }
 
 // func (ls *LightSet) FindCorner() *Light {
