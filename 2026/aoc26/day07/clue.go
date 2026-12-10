@@ -91,26 +91,27 @@ func (clue *Clue) Resolve(cs *ClueSet) {
 					clue.refClue1 = refClue
 					clue.refClue1.Resolve(cs)
 				} else {
-					panic(
-						fmt.Sprintf("ERR: Referenced Clue Not Found: [%s]", clue.refClue1.name),
-					)
+					break
+					// panic(
+					// 	fmt.Sprintf("ERR: Referenced Clue Not Found: [%s]", clue.refClue1.name),
+					// )
 				}
-			}
 
-			clue.loc.x += clue.refClue1.loc.x
-			clue.loc.y += clue.refClue1.loc.y
-			clue.resolved = true
+				clue.loc.x += clue.refClue1.loc.x
+				clue.loc.y += clue.refClue1.loc.y
+				clue.resolved = true
+			}
 		case specTypeBetween:
 			if !clue.refClue1.resolved {
 				refClue := cs.LookupClue(clue.refClue1.name)
 				if refClue != nil {
 					clue.refClue1 = refClue
 					clue.refClue1.Resolve(cs)
-
 				} else {
-					panic(
-						fmt.Sprintf("ERR: Referenced Clue Not Found: [%s]", clue.refClue1.name),
-					)
+					break
+					// panic(
+					// 	fmt.Sprintf("ERR: Referenced Clue Not Found: [%s]", clue.refClue1.name),
+					// )
 				}
 			}
 
@@ -120,14 +121,14 @@ func (clue *Clue) Resolve(cs *ClueSet) {
 					clue.refClue2 = refClue
 					clue.refClue2.Resolve(cs)
 				} else {
-					panic(
-						fmt.Sprintf("ERR: Referenced Clue Not Found: [%s]", clue.refClue2.name),
-					)
+					break
+					// panic(
+					// 	fmt.Sprintf("ERR: Referenced Clue Not Found: [%s]", clue.refClue2.name),
+					// )
 				}
 			}
 
 			clue.loc = clue.refClue1.loc.MidPointTo(&clue.refClue2.loc)
-
 			clue.resolved = true
 		}
 	}

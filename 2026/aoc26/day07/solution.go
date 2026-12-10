@@ -28,18 +28,10 @@ func (day *Day07) SolvePart2() error {
 		clueSet.AddClue(clue)
 	}
 
-	// clue := clueSet.LookupClue("CRAIG")
-	// if clue != nil {
-	// 	fmt.Println("Found it")
-	// } else {
-	// 	fmt.Println("CRAIG is NIL")
-	// 	fmt.Println(clue)
-	// }
+	fmt.Printf("Clue Input Count: [%d] | UniqueClues: [%d]\n", len(day.Input), len(clueSet.clues))
 
-	clueSet.Follow("X")
+	// barrel := clueSet.FindX()
+	// day.Answer = fmt.Sprintf("%d,%d", barrel.x, barrel.y)
 
-	barrel := clueSet.LookupClue("X")
-	day.Answer = fmt.Sprintf("%d,%d", barrel.loc.x, barrel.loc.y)
-
-	return nil
+	return fmt.Errorf("Day07 - Part 2 - NOT IMPLEMENTED ... in Progress!")
 }

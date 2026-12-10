@@ -31,3 +31,13 @@ func (cs *ClueSet) Follow(startClueName string) {
 		)
 	}
 }
+
+// X is only ref'd on line 129 of the input.data (clues)
+// There are only 590 unique clues out of 790 in the clues list
+// i.e. the LEFT side of the clue is NOT always unique
+// Example: WNBTKP
+func (cs *ClueSet) FindX() Location {
+	var xLoc Location
+
+	return xLoc
+}
