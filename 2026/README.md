@@ -13,7 +13,7 @@ Icons: [⭐️🚫]
 * [ ] ⭐️🚫 [Day 05: Rhythmic Factory](./aoc26/day05)
 * [ ] ⭐️🚫 [Day 06: Obscured Airfield](./aoc26/day06)
 * [ ] ⭐️🚫 [Day 07: Lava Flows](./aoc26/day07)
-* [ ] 🚫🚫 [Day 08: ...](./aoc26/day08)
+* [ ] ⭐️🚫 [Day 08: Word Pass](./aoc26/day08)
 * [ ] 🚫🚫 [Day 09: ...](./aoc26/day09)
 * [ ] 🚫🚫 [Day 10: ...](./aoc26/day10)
 * [ ] 🚫🚫 [Day 11: ...](./aoc26/day11)
