@@ -1,7 +1,6 @@
 package day08
 
 import (
-	"fmt"
 	"strconv"
 	"strings"
 )
@@ -37,5 +36,10 @@ func (day *Day08) SolvePart1() error {
 }
 
 func (day *Day08) SolvePart2() error {
-	return fmt.Errorf("Day #08 - Part 2 - Not implemented!")
+	pgParams := parseInput(day.Input)
+	pgParams.start += (100_000_000_000_000)
+
+	day.Answer = GeneratePassword2(pgParams)
+
+	return nil
 }

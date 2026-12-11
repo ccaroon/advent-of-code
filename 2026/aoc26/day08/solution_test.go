@@ -22,7 +22,7 @@ var _ = Describe("Day08", func() {
 		Entry(nil, "data/part1/example1.data", "dceacbed"),
 	)
 
-	DescribeTable("Part2", func(inputFile string, expectedValue int) {
+	DescribeTable("Part2", func(inputFile string, expectedValue string) {
 		input := utils.ReadInputFile(inputFile)
 		day := day08.New(2, input)
 		err := day.SolvePart2()
@@ -31,6 +31,6 @@ var _ = Describe("Day08", func() {
 		Expect(day.Answer).To(Equal(expectedValue))
 	},
 
-		Entry(nil, "data/part2/example1.data", 0),
+		Entry(nil, "data/part2/example1.data", "edebcaac"),
 	)
 })

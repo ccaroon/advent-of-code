@@ -1,6 +1,7 @@
 package day08
 
 import (
+	"fmt"
 	"slices"
 )
 
@@ -32,7 +33,33 @@ func GeneratePassword(params *PGParams) string {
 		n += 1
 	}
 
+	fmt.Println(passwordSource)
+
 	password := passwordSource[params.start-1 : params.start-1+params.length]
 
 	return password
+}
+
+// abcde
+// a
+// cb
+// edc
+// caed
+// ebcae
+// cdebca
+// accdebc
+// deaccdeb
+// bedeaccde
+// acbedeaccd
+// ceacbedeacc
+func GeneratePassword2(params *PGParams) string {
+	// var passwordSource string = params.seed
+	// var requiredLen int = params.start + params.length + 1
+	// var n int = 1
+
+	// Figure out a patter?
+	// or algorithm to compute the password "directly"
+	// or
+
+	return ""
 }
