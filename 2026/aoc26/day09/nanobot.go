@@ -60,31 +60,38 @@ func (nb *Nanobot) Repair() *Trace {
 		// })
 	} else if nb.posCat == posCatBottomEdge {
 		// remove: vrt, eff, svn
-		options = slices.DeleteFunc(options, func(sym rune) bool {
-			return sym == vrt || sym == eff || sym == svn
-		})
+		toRemove = append(toRemove, vrt, eff, svn)
+		// options = slices.DeleteFunc(options, func(sym rune) bool {
+		// 	return sym == vrt || sym == eff || sym == svn
+		// })
 	} else if nb.posCat == posCatLeftEdge {
 		// remove: hrz, svn, jay
-		options = slices.DeleteFunc(options, func(sym rune) bool {
-			return sym == hrz || sym == svn || sym == jay
-		})
+		toRemove = append(toRemove, hrz, svn, jay)
+		// options = slices.DeleteFunc(options, func(sym rune) bool {
+		// 	return sym == hrz || sym == svn || sym == jay
+		// })
 	} else if nb.posCat == posCatRightEdge {
 		// remove: hrz, eff, ell
-		options = slices.DeleteFunc(options, func(sym rune) bool {
-			return sym == hrz || sym == svn || sym == jay
-		})
+		toRemove = append(toRemove, hrz, eff, ell)
+		// options = slices.DeleteFunc(options, func(sym rune) bool {
+		// 	return sym == hrz || sym == svn || sym == jay
+		// })
 	}
 
-	// Check for Obstacles
-	obsCount := nb.countObstacles()
-	if obsCount >= 3 {
-		// No options; can't repair
-		options = make([]rune, 0)
-	} else {
-		// if nb.abvTrace.isObstacle() {
-		// 	// remove: vrt, ell, jay
-		// }
-	}
+	options = slices.DeleteFunc(options, func(sym rune) bool {
+		return slices.Contains(toRemove, sym)
+	})
+
+	// // Check for Obstacles
+	// obsCount := nb.countObstacles()
+	// if obsCount >= 3 {
+	// 	// No options; can't repair
+	// 	options = make([]rune, 0)
+	// } else {
+	// 	// if nb.abvTrace.isObstacle() {
+	// 	// 	// remove: vrt, ell, jay
+	// 	// }
+	// }
 
 	if len(options) == 1 {
 		correctTrace = LookupTrace(options[0])
