@@ -14,7 +14,9 @@ import (
 	"aoc26/day07"
 	"aoc26/day08"
 	"aoc26/day09"
+	"aoc26/day10"
 	"aoc26/day11"
+	"aoc26/day12"
 	"aoc26/puzzle"
 	"aoc26/utils"
 )
@@ -81,18 +83,18 @@ func main() {
 			day := day09.New(partNum, input)
 			err = puzzle.Solve(day)
 			pzzle = puzzle.Puzzle[int](*day)
-		// case 10:
-		// 	day := day10.New(partNum, input)
-		// 	err = puzzle.Solve(day)
-		// 	pzzle = puzzle.Puzzle[int](*day)
+		case 10:
+			day := day10.New(partNum, input)
+			err = puzzle.Solve(day)
+			pzzle = puzzle.Puzzle[int](*day)
 		case 11:
 			day := day11.New(partNum, input)
 			err = puzzle.Solve(day)
 			pzzle = puzzle.Puzzle[int](*day)
-		// case 12:
-		// 	day := day12.New(partNum, input)
-		// 	err = puzzle.Solve(day)
-		// 	pzzle = puzzle.Puzzle[int](*day)
+		case 12:
+			day := day12.New(partNum, input)
+			err = puzzle.Solve(day)
+			pzzle = puzzle.Puzzle[int](*day)
 		default:
 			err = fmt.Errorf("Unknown/Unimplemented Day [%d]\n", dayNum)
 		}
