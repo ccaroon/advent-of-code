@@ -15,7 +15,7 @@ func (day *Day04) SolvePart1() error {
 		// get cost
 		bCost := bcp.Cost()
 		// print
-		fmt.Printf("[%s] => [%s](%d)\n", bc.code, bcp.Print(len(bc.code)), bCost)
+		fmt.Printf("[%s] => [%s](%d)\n", bc.code, bcp.Print(bc.length), bCost)
 
 		cost += bCost
 	}

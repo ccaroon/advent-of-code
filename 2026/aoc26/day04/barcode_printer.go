@@ -25,10 +25,12 @@ func (bcp *BarcodePrinter) Cost() int {
 
 func (bcp *BarcodePrinter) Print(length int) string {
 	var bCode string
+	var instCount int = len(bcp.instructions)
 
-	for range length {
-		for _, inst := range bcp.instructions {
-			bCode += string(inst)
+	if instCount > 0 {
+		for idx := range length {
+			code := bcp.instructions[idx%instCount]
+			bCode += string(code)
 		}
 	}
 

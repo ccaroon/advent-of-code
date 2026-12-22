@@ -75,27 +75,38 @@ func NewBarcode(code string) *Barcode {
 
 func findPattern(input string) string {
 	var repeat string
-	// Ex: rgbrgbrgbr
-	// re, err := regexp.Compile(`(.+?)`)
-	// if err != nil {
-	// 	panic(fmt.Sprintf("Unable to compile regexp: %s", err))
-	// }
-	// // fmt.Println(re)
-	// matches := re.FindAllStringSubmatch(bc.code, -1)
-	// fmt.Println(matches)
-	// matches = re.findall(r"(.+?)\1+", text)
-	// TODO: YOU ARE HERE
+
+	for checkLen := range len(input) {
+		prefix := input[0 : checkLen+1]
+		if strings.HasPrefix(input[checkLen+1:], prefix) {
+			// found a repeating string
+			repCount := len(input) / len(prefix)
+			tryPattern := strings.Repeat(prefix, repCount)
+			if strings.HasPrefix(input, tryPattern) {
+				repeat = prefix
+				break
+			}
+		}
+	}
 
 	return repeat
 }
 
-// Accepts a damaged barcode
-// Returns a list of printer instructions to repair it
+func buildPattern(input string) string {
+	// ?rv => vr
+
+	// o??v???y => ovyvo
+
+	// ??bg?v?? => bvbg
+	// TODO: YOU ARE HERE
+}
+
+// Analyze the damaged barcode
+// Updates the list of printer instructions to repair it
 func (bc *Barcode) Analyze() {
 	if bc.illegibleCount == 0 {
 		// no ? - all colors
 		// Ex: rgbrgbrgbr
-		// TODO: find shortest pattern
 		// rgbrgbrgbr -> rgb
 		pattern := findPattern(bc.code)
 		bc.repairInst = []rune(pattern)
@@ -105,14 +116,15 @@ func (bc *Barcode) Analyze() {
 		// choose any single instruction
 		bc.repairInst = append(bc.repairInst, Red)
 	} else if bc.uniqueCount == 1 {
-		// TODO: all ?, except 1 other color
+		// all ?, except 1 other color
 		// Ex: ??b?????
 		bc.repairInst = append(bc.repairInst, bc.uniqueColors[0])
 	} else {
-		// ?rv => vr
-		// o??v???y => ovyvo
-		// ??bg?v?? => bvbg
+		// mix of colors and ?
+		// Ex: ?rv
 		// TODO: this
+		pattern := buildPattern(bc.code)
+		bc.repairInst = []rune(pattern)
 	}
 }
 
