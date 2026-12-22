@@ -16,7 +16,7 @@ Icons: [⭐️🚫]
 * [ ] ⭐️🚫 [Day 08: Word Pass](./aoc26/day08)
 * [ ] 🚫🚫 [Day 09: Peaceful Parlor](./aoc26/day09)
 * [ ] 🚫🚫 [Day 10: ...](./aoc26/day10)
-* [ ] 🚫🚫 [Day 11: ...](./aoc26/day11)
+* [ ] ⭐️🚫 [Day 11: Sprawling Warehouse](./aoc26/day11)
 * [ ] 🚫🚫 [Day 12: ...](./aoc26/day12)
 
 

@@ -99,6 +99,8 @@ func buildPattern(input string) string {
 
 	// ??bg?v?? => bvbg
 	// TODO: YOU ARE HERE
+
+	return "TODO"
 }
 
 // Analyze the damaged barcode
