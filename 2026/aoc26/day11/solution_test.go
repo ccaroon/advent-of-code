@@ -31,6 +31,6 @@ var _ = Describe("Day11", func() {
 		Expect(day.Answer).To(Equal(expectedValue))
 	},
 
-		Entry(nil, "data/part2/example1.data", 2026),
+		Entry(nil, "data/part2/example1.data", 40),
 	)
 })

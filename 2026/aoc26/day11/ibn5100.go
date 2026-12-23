@@ -12,6 +12,10 @@ func NewIBN5100(initialVal int, inst []*Instruction) *IBN5100 {
 	}
 }
 
+func (ibn *IBN5100) SetACC(value int) {
+	ibn.acc = value
+}
+
 func (ibn *IBN5100) ACC() int {
 	return ibn.acc
 }
