@@ -3,9 +3,22 @@ package day11
 import (
 	"fmt"
 	"math"
+
+	"github.com/dustin/go-humanize"
 )
 
 const targetItemNum = 2026
+
+type findParams struct {
+	uid         string
+	startLocId  int
+	endLocId    int
+	hasEndLoc   bool
+	targetNum   int
+	incVal      int
+	steadyCount int
+	reportEvery int
+}
 
 func (day *Day11) SolvePart1() error {
 	var ibn *IBN5100
@@ -23,6 +36,56 @@ func (day *Day11) SolvePart1() error {
 	return nil
 }
 
+func findItemNumCount(ibn *IBN5100, params findParams) int {
+	var currLocId int = params.startLocId
+	var locIdCount, currACC, prevACC, steadyCount int
+	var keepLooking bool = true
+
+	for keepLooking && steadyCount < params.steadyCount {
+		ibn.SetACC(currLocId)
+		ibn.Execute()
+
+		prevACC = currACC
+		currACC = ibn.ACC()
+		if currACC == params.targetNum {
+			locIdCount += 1
+		}
+
+		if currLocId%params.reportEvery == 0 {
+			var endLoc string = "Infinity"
+			if params.hasEndLoc {
+				endLoc = fmt.Sprintf("%d", params.endLocId)
+			}
+
+			fmt.Printf(
+				"[%s] => LocId: %d/%s | Steady: %d/%d | LocIdCount: %s\n",
+				params.uid,
+				currLocId,
+				endLoc,
+				steadyCount,
+				params.steadyCount,
+				humanize.Comma(int64(locIdCount)),
+			)
+		}
+
+		if math.Abs(float64(currACC)-float64(prevACC)) == 1 {
+			// TODO: report everytime this is incremented
+			steadyCount += 1
+		} else {
+			steadyCount = 0
+		}
+
+		currLocId += params.incVal
+
+		if params.hasEndLoc && currLocId > params.endLocId {
+			keepLooking = false
+			// fmt.Printf("Ending At %d/%d\n", currLocId, params.endLocId)
+		}
+	}
+
+	return locIdCount
+}
+
 // 412, 415, 416, 421, 422, 423, 424, 429, 430, 433, 438, 441, 442, 447,
 // 448, 449, 450, 455, 456, 459, 460, 463, 464, 469, 470, 471, 472, 477,
 // 478, 481, 486, 489, 490, 495, 496, 497, 498, 503, 504, 507
@@ -33,97 +96,94 @@ func (day *Day11) SolvePart1() error {
 //
 // Inc until it stops "bouncing around" the target number of 2026
 // and starts increasing at a steady rate (+1) again, i.e. diff = 1
+// ---------------------------------------------------------------------------
+// 2_038_122_420 - too low
+// 4_024_704_774 - too low
+// 6_062_827_194 - wrong!
+// 4_076_244_840 - wrong!
+// ---------------------------------------------------------------------------
 func (day *Day11) SolvePart2() error {
 	var ibn *IBN5100
 	var instructions []*Instruction = make([]*Instruction, len(day.Input))
-	var locIdCount int
+	var baseACC, locIdCount int
+	var fp findParams
 
 	for idx, input := range day.Input {
 		instructions[idx] = ParseInstruction(input)
 	}
 
-	// -------------------------------------------------------------
-	// lId := 0
-	// lId := targetItemNum - 144237876
-	// lId := 144237876 - targetItemNum
-	// lId := -144235850
-	// lId := math.MinInt64
-	// lId := -200000000
-	// ibn = NewIBN5100(lId, instructions)
-	// ibn.Execute()
-	// fmt.Printf("LocId[%d] => ACC[%d]\n", lId, ibn.ACC())
-	// -------------------------------------------------------------
-	// ibn = NewIBN5100(0, instructions)
-	// ibn.Execute()
-	// startId := targetItemNum - ibn.ACC()
-	// // startId := ibn.ACC() - targetItemNum
-	// fmt.Printf("Start LocId [%d]\n", startId)
-	// incVal := 1
-	// if startId < 0 {
-	// 	incVal = -1
-	// }
-	// for locId := startId; locId > startId+(25*incVal); locId += incVal {
-	// 	ibn.SetACC(locId)
-	// 	ibn.Execute()
-	// 	fmt.Printf("%d => %d\n", locId, ibn.ACC())
-	// }
-	// -------------------------------------------------------------
-
-	// -------------------------------------------------------------
-	// 2_038_122_420 - too low
-	// -------------------------------------------------------------
 	ibn = NewIBN5100(0, instructions)
 	ibn.Execute()
-	accZero := ibn.ACC()
+	baseACC = ibn.ACC()
 
-	ibn.SetACC(1)
-	ibn.Execute()
-	accOne := ibn.ACC()
+	negBoundary := targetItemNum - baseACC
+	posBoundary := baseACC - targetItemNum
 
-	var startLocId int
-	var incValue int
-	if accOne > accZero {
-		// Increasing
-		startLocId = targetItemNum - accZero
-		incValue = -1
-	} else if accOne < accZero {
-		// Decreasing
-		startLocId = accZero - targetItemNum
-		incValue = 1
+	// ---------------------------------------------------------------
+	// From negBoundary to negInfinity or until 25 steady
+	// LocIdCount => ?????
+	// ---------------------------------------------------------------
+	fp = findParams{
+		uid:         "Stage #1/3",
+		startLocId:  negBoundary,
+		hasEndLoc:   false,
+		targetNum:   targetItemNum,
+		incVal:      -1,
+		reportEvery: 10_000_000,
+		steadyCount: 25,
 	}
-	fmt.Printf("Start LocId [%d]\n", startLocId)
+	locIdCount += findItemNumCount(ibn, fp)
 
-	var currLocId int = startLocId
-	var currACC, prevACC, steadyCount int
-	var keepLooking bool = true
-	for keepLooking && steadyCount < 25 {
-		ibn.SetACC(currLocId)
-		ibn.Execute()
+	//             2_147_483_647
+	//         1_056_934_053_974
+	// 9_223_372_036_854_775_807
 
-		prevACC = currACC
-		currACC = ibn.ACC()
-		if currACC == targetItemNum {
-			locIdCount += 1
-			if locIdCount%10_000_000 == 0 {
-				fmt.Printf("LocIdCount: %d\n", locIdCount)
-			}
-		}
-
-		// fmt.Printf("l[%d] => p[%d] - c[%d]\n", currLocId, prevACC, currACC)
-
-		if math.Abs(float64(currACC)-float64(prevACC)) == 1 {
-			steadyCount += 1
-			// fmt.Printf("[%d] - [%d] => %d\n", currACC, prevACC, steadyCount)
-		} else {
-			steadyCount = 0
-			// steadyCount += 1
-		}
-
-		currLocId += incValue
+	// ---------------------------------------------------------------
+	// From negBoundary+1 to posBoundary-1
+	// LocIdCount => 51_540_066
+	// ---------------------------------------------------------------
+	fp = findParams{
+		uid:         "Stage #2/3",
+		startLocId:  negBoundary + 1,
+		endLocId:    posBoundary - 1,
+		hasEndLoc:   true,
+		targetNum:   targetItemNum,
+		incVal:      1,
+		reportEvery: 10_000_000,
+		steadyCount: math.MaxInt64, // i.e. ignored
 	}
+	locIdCount += findItemNumCount(ibn, fp)
+
+	// ---------------------------------------------------------------
+	// From posBoundary to posInfinity or until 25 steady
+	// LocIdCount => ?????
+	// ---------------------------------------------------------------
+	fp = findParams{
+		uid:         "Stage #3/3",
+		startLocId:  posBoundary,
+		hasEndLoc:   false,
+		targetNum:   targetItemNum,
+		incVal:      1,
+		reportEvery: 10_000_000,
+		steadyCount: 25,
+	}
+	locIdCount += findItemNumCount(ibn, fp)
+
+	// ---------------------------------------------------------------
+	// TEST AREA
+	// ---------------------------------------------------------------
+	// fp = findParams{
+	// 	startLocId:  (targetItemNum - baseACC) + 1,
+	// 	endLocId:    (baseACC - targetItemNum) - 1,
+	// 	targetNum:   targetItemNum,
+	// 	incVal:      1,
+	// 	reportEvery: 10_000_000,
+	// 	steadyCount: math.MaxInt64, // i.e. ignored
+	// }
+	// locIdCount += findItemNumCount(ibn, fp)
+	// ---------------------------------------------------------------
 
 	day.Answer = locIdCount
-	// -------------------------------------------------------------
 
 	return nil
 }
