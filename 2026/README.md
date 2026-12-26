@@ -19,6 +19,7 @@ Icons: [⭐️🚫]
 * [ ] ⭐️🚫 [Day 11: Sprawling Warehouse](./aoc26/day11)
 * [ ] 🚫🚫 [Day 12: Unfathomable Workshop](./aoc26/day12)
 
+Score: 10/24
 
 ### Development
 Code lives in the `aoc26` go module.
