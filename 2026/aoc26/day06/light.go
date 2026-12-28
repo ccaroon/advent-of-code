@@ -8,6 +8,7 @@ import (
 
 type Light struct {
 	id          int
+	coord       *Coord
 	connections []*Light
 }
 
@@ -48,6 +49,10 @@ func (light *Light) DisconnectAll() {
 	}
 }
 
+func (light *Light) IsConnectedTo(other *Light) bool {
+	return slices.Contains(light.connections, other)
+}
+
 func (light *Light) isCorner() bool {
 	return len(light.connections) == 2
 }
@@ -74,10 +79,16 @@ func (light *Light) Type() string {
 	return lType
 }
 
+func (light *Light) UpdateCoords() {
+	if light.coord == nil {
+		panic(fmt.Sprintf("L#%04d coords unknown"))
+	}
+}
+
 func (light *Light) String() string {
 	var output string
 
-	output = fmt.Sprintf("#%03d <%s>: [", light.id, light.Type())
+	output = fmt.Sprintf("#%03d (%v) <%s>: [", light.id, light.coord, light.Type())
 
 	// connect.ids
 	for _, other := range light.connections {
