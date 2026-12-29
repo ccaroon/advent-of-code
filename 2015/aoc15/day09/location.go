@@ -2,6 +2,7 @@ package day09
 
 import (
 	"fmt"
+	"slices"
 )
 
 type Location struct {
@@ -12,14 +13,6 @@ type Location struct {
 type Destination struct {
 	Loc      *Location
 	Distance int
-}
-
-// A path between multiple locations and the total distance from the
-// starting Location to the ending Location
-// A -> B -> C == 42
-type Route struct {
-	locations     []*Location
-	totalDistance int
 }
 
 func NewLocation(name string) *Location {
@@ -37,18 +30,13 @@ func (loc *Location) addDestination(dstLoc *Location, distance int) {
 	loc.Destinations = append(loc.Destinations, dest)
 }
 
-// Find all the routes from this Location that visits every other location
-// and the total distance between them.
-func (loc *Location) findRoutes() []*Route {
-	var routes []*Route
+func (loc *Location) DistanceTo(other *Location) int {
+	idx := slices.IndexFunc(loc.Destinations, func(dest Destination) bool {
+		return dest.Loc.Name == other.Name
+	})
 
-	// for _, dest := range loc.Destinations {
-	// 	route := Route{}
-	// 	route.locations = append(route.locations, loc)
-
-	// }
-
-	return routes
+	dest := loc.Destinations[idx]
+	return dest.Distance
 }
 
 func (loc *Location) Print() {

@@ -14,7 +14,7 @@ Icons: [⭐️🚫]
 * [x] ⭐️⭐️ [Day 06: Probably a Fire Hazard](./aoc15/day06)
 * [x] ⭐️⭐️ [Day 07: Some Assembly Required](./aoc15/day07)
 * [x] ⭐️⭐️ [Day 08: Matchsticks](./aoc15/day08)
-* [ ] 🚫🚫 [Day 09: All in a Single Night](./aoc15/day09)
+* [x] ⭐️⭐️ [Day 09: All in a Single Night](./aoc15/day09)
 * [x] ⭐️⭐️ [Day 10: Elves Look, Elves Say](./aoc15/day10)
 * [x] ⭐️⭐️ [Day 11: Corporate Policy](./aoc15/day11)
 * [x] ⭐️⭐️ [Day 12: JSAbacusFramework.io](./aoc15/day12)

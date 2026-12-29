@@ -4,6 +4,8 @@ import (
 	"regexp"
 	"slices"
 	"strconv"
+
+	"github.com/mowshon/iterium/v2"
 )
 
 type Map struct {
@@ -61,9 +63,16 @@ func (mp *Map) findLocation(name string) *Location {
 	return foundLoc
 }
 
-// Start at each locations and find a route the visits all other locations
-func (mp *Map) findRoutes() {
+func (mp *Map) findRoutes() []*Route {
+	var possibleRoutes []*Route
 
+	for locations := range iterium.Permutations(mp.locations, len(mp.locations)) {
+		// fmt.Println(locations[0].Name, locations[1].Name, locations[2].Name)
+		// fmt.Printf("[%T] - [%v]\n", locations, locations)
+		possibleRoutes = append(possibleRoutes, NewRoute(locations))
+	}
+
+	return possibleRoutes
 }
 
 //
