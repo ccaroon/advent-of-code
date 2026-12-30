@@ -3,10 +3,12 @@ package day13
 import "fmt"
 
 func (day *Day13) SolvePart1() error {
-	// var table Table
-	// for _, input := range day.Input {
+	for _, ruleDesc := range day.Input {
+		ParseRule(ruleDesc)
+	}
 
-	// }
+	p := GetPerson("Alice")
+	fmt.Println(p)
 
 	return nil
 }

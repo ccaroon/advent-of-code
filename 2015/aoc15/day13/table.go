@@ -16,10 +16,12 @@ type Table struct {
 	seats []*Seat
 }
 
-func (seat *Seat) computeHappiness() int {
-	var totalHappy int
+func (seat *Seat) Happiness() int {
+	var happiness int
 
-	return totalHappy
+	// happiness += left.
+
+	return happiness
 }
 
 // Seat a person at the table in the first open seat
@@ -43,12 +45,11 @@ func (table *Table) SeatNextTo(person *Person, other *Person, position int) {
 	}
 }
 
-// Returns the numeric position of a person at the table
 func (table *Table) findPerson(person *Person) *Seat {
 	var foundSeat *Seat
 
 	for _, seat := range table.seats {
-		if seat.occupant.name == person.name {
+		if seat.occupant.Name == person.Name {
 			foundSeat = seat
 			break
 		}
