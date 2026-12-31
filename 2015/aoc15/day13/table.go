@@ -6,10 +6,9 @@ const (
 )
 
 type Seat struct {
-	occupant  *Person
-	left      *Person
-	right     *Person
-	happiness int
+	occupant *Person
+	left     *Person
+	right    *Person
 }
 
 type Table struct {
@@ -19,41 +18,47 @@ type Table struct {
 func (seat *Seat) Happiness() int {
 	var happiness int
 
-	// happiness += left.
+	happiness += seat.occupant.GetRule(seat.left.Name).delta
+	happiness += seat.occupant.GetRule(seat.right.Name).delta
 
 	return happiness
 }
 
-// Seat a person at the table in the first open seat
-func (table *Table) Seat(person *Person) {
+func (table *Table) SeatGuests(guests []*Person) {
+	var numGuests int = len(guests)
+	table.seats = make([]*Seat, numGuests, numGuests)
 
-}
-
-// Seat a person at the Table next to a specific other person
-func (table *Table) SeatNextTo(person *Person, other *Person, position int) {
-	seat := table.findPerson(other)
-
-	// TODO: this will potentially UNSEAT someone else
-	// ...must keep track of that
-	switch position {
-	case Left:
-		seat.left = person
-	case Right:
-		seat.right = person
-	default:
-		panic("Position MUST be Left | Right")
+	// First Seat
+	table.seats[0] = &Seat{
+		occupant: guests[0],
+		left:     guests[numGuests-1],
+		right:    guests[1],
 	}
-}
 
-func (table *Table) findPerson(person *Person) *Seat {
-	var foundSeat *Seat
+	// Last Seat
+	table.seats[numGuests-1] = &Seat{
+		occupant: guests[numGuests-1],
+		left:     guests[numGuests-2],
+		right:    guests[0],
+	}
 
-	for _, seat := range table.seats {
-		if seat.occupant.Name == person.Name {
-			foundSeat = seat
-			break
+	for seatNum := 1; seatNum < numGuests-1; seatNum += 1 {
+		person := guests[seatNum]
+		// fmt.Printf("%d - %s\n", seatNum, person.Name)
+		table.seats[seatNum] = &Seat{
+			occupant: person,
+			left:     guests[seatNum-1],
+			right:    guests[seatNum+1],
 		}
 	}
+}
 
-	return foundSeat
+func (table *Table) Happiness() int {
+	var happyDelta int
+
+	for _, seat := range table.seats {
+		happyDelta += seat.Happiness()
+	}
+
+	return happyDelta
 }

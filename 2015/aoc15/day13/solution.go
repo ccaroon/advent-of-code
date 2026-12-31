@@ -1,14 +1,38 @@
 package day13
 
-import "fmt"
+import (
+	"fmt"
+	"maps"
+	"math"
+	"slices"
+
+	"github.com/mowshon/iterium/v2"
+)
 
 func (day *Day13) SolvePart1() error {
+	var optimalHappy int = math.MinInt64
+	var table Table = Table{}
+
 	for _, ruleDesc := range day.Input {
 		ParseRule(ruleDesc)
 	}
 
-	p := GetPerson("Alice")
-	fmt.Println(p)
+	guests := slices.Collect(maps.Values(guestList))
+	for arrangement := range iterium.Permutations(guests, len(guests)) {
+		// fmt.Println(arrangement)
+		table.SeatGuests(arrangement)
+		optimalHappy = max(optimalHappy, table.Happiness())
+	}
+
+	// guests := []*Person{
+	// 	GetPerson("Alice"),
+	// 	GetPerson("Bob"),
+	// 	GetPerson("Carol"),
+	// 	GetPerson("David"),
+	// }
+	// table.SeatGuests(guests)
+
+	day.Answer = optimalHappy
 
 	return nil
 }
