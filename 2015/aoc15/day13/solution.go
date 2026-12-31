@@ -19,18 +19,9 @@ func (day *Day13) SolvePart1() error {
 
 	guests := slices.Collect(maps.Values(guestList))
 	for arrangement := range iterium.Permutations(guests, len(guests)) {
-		// fmt.Println(arrangement)
 		table.SeatGuests(arrangement)
 		optimalHappy = max(optimalHappy, table.Happiness())
 	}
-
-	// guests := []*Person{
-	// 	GetPerson("Alice"),
-	// 	GetPerson("Bob"),
-	// 	GetPerson("Carol"),
-	// 	GetPerson("David"),
-	// }
-	// table.SeatGuests(guests)
 
 	day.Answer = optimalHappy
 
@@ -38,5 +29,28 @@ func (day *Day13) SolvePart1() error {
 }
 
 func (day *Day13) SolvePart2() error {
-	return fmt.Errorf("Day #13 - Part 2 - Not implemented!")
+	var optimalHappy int = math.MinInt64
+	var table Table = Table{}
+
+	for _, ruleDesc := range day.Input {
+		ParseRule(ruleDesc)
+	}
+
+	// Add rules for MySelf(tm)
+	for name := range maps.Keys(guestList) {
+		// Craig -> Other
+		ParseRule(fmt.Sprintf("Craig would gain 0 happiness units by sitting next to %s.", name))
+		// Other -> Craig
+		ParseRule(fmt.Sprintf("%s would gain 0 happiness units by sitting next to Craig.", name))
+	}
+
+	guests := slices.Collect(maps.Values(guestList))
+	for arrangement := range iterium.Permutations(guests, len(guests)) {
+		table.SeatGuests(arrangement)
+		optimalHappy = max(optimalHappy, table.Happiness())
+	}
+
+	day.Answer = optimalHappy
+
+	return nil
 }
